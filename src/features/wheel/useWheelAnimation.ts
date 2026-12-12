@@ -1,75 +1,73 @@
-import { useCallback, useRef } from "react";
+import { useLayoutEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { gsap } from "gsap";
-import type { AppDispatch, RootState } from "../../app/store.ts";
-import { setWinnerIndex, startSpin } from "../../slices/wheelSlice.ts";
-import { EXTRA_SPINS, VISIBLE_ITEMS } from "./constants.ts";
 import confetti from "canvas-confetti";
+import type { RootState } from "../../app/store";
+import { finishSpin } from "../../slices/wheelSlice";
+import { accelerationSteps, brakingSteps, participantAt, pickWinner, planSpin, resultRows, visibleRows } from "./reel";
+import type { useDrawSound } from "./useDrawSound";
 
-// The reel is one row tall, so translating it by 100% always moves one row.
-const rowYPercent = (row: number) => (Math.floor(VISIBLE_ITEMS / 2) - row) * 100;
+export type DrawSound = ReturnType<typeof useDrawSound>;
 
-export const useWheelAnimation = () => {
-  const { participants, winnerIndex, isSpinning } = useSelector((state: RootState) => state.wheel);
-
-  const dispatch = useDispatch<AppDispatch>();
-  const reelRef = useRef<HTMLDivElement>(null);
-
-  const spin = useCallback(() => {
-    if (!participants.length || !reelRef.current) return;
-
-    dispatch(startSpin());
-
-    const index = getSecureRandomIndex(participants.length);
-    const finalRow = participants.length * EXTRA_SPINS + index;
-
-    gsap.to(reelRef.current, {
-      yPercent: rowYPercent(finalRow),
-      duration: 10,
-      ease: "power4.inOut",
-      onComplete: () => {
-        if (!reelRef.current) return;
-        // Return to the same participant in the second copy for the next spin.
-        gsap.set(reelRef.current, { yPercent: rowYPercent(participants.length + index) });
-        dispatch(setWinnerIndex(index));
-        confettiShot();
-      },
+function celebrate() {
+  for (const x of [0, 1]) {
+    confetti({
+      origin: { x, y: 0.65 }, angle: x ? 113 : 67, spread: 46,
+      particleCount: 32, startVelocity: 38, ticks: 115, gravity: 0.85,
+      colors: ["#007159", "#b40123", "#fff4df", "#408ecb"],
+      disableForReducedMotion: true,
+      zIndex: 1,
     });
-  }, [dispatch, participants]);
-
-  const list = Array(EXTRA_SPINS + VISIBLE_ITEMS).fill(participants).flat();
-
-  return {
-    spin,
-    reelRef,
-    list,
-    winnerRow: winnerIndex === null ? null : participants.length + winnerIndex,
-    isSpinning
-  };
-};
-
-function getSecureRandomIndex(max: number) {
-  const arr = new Uint32Array(1);
-  crypto.getRandomValues(arr);
-  return arr[0] % max;
+  }
 }
 
-function confettiShot() {
-  confetti({
-    particleCount: 100,
-    angle: 50,
-    spread: 70,
-    origin: { x: 0, y: 0.8 },
-    ticks: 150,
-    startVelocity: 80,
-  });
+export function useWheelAnimation({ tick, celebrate: playChime }: DrawSound) {
+  const { phase, participants, centerIndex } = useSelector((state: RootState) => state.wheel);
+  const dispatch = useDispatch();
+  const [frame, setFrame] = useState<{ position: number; indexAt: (step: number) => number } | null>(null);
+  const size = participants.length;
 
-  confetti({
-    particleCount: 100,
-    angle: 130,
-    spread: 70,
-    origin: { x: 1, y: 0.8 },
-    ticks: 150,
-    startVelocity: 80,
-  });
+  useLayoutEffect(() => {
+    if (phase !== "spinning") return;
+    const winner = size === 1 ? 0 : pickWinner(size);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function reveal() {
+      setFrame(null);
+      dispatch(finishSpin(winner));
+      playChime();
+      if (!reduced) celebrate();
+    }
+
+    if (reduced || size === 1) {
+      const pause = gsap.delayedCall(0.45, reveal);
+      return () => { pause.kill(); };
+    }
+
+    const { steps, cruiseSteps, indexAt } = planSpin(size, centerIndex, winner);
+    const cursor = { position: 0 };
+    let lastStep = 0;
+    const motion = gsap.timeline({
+      onUpdate() {
+        const step = Math.round(cursor.position);
+        if (step !== lastStep) tick();
+        lastStep = step;
+        setFrame({ position: cursor.position, indexAt });
+      },
+      onComplete: reveal,
+    });
+    // Match the slopes of quadratic acceleration and cubic braking to cruise speed.
+    const speed = 10;
+    motion
+      .to(cursor, { position: accelerationSteps, duration: 2 * accelerationSteps / speed, ease: "power1.in" })
+      .to(cursor, { position: steps - brakingSteps, duration: cruiseSteps / speed, ease: "none" })
+      .to(cursor, { position: steps, duration: 3 * brakingSteps / speed, ease: "power2.out" });
+
+    return () => { motion.kill(); };
+  }, [phase, centerIndex, size, dispatch, tick, playChime]);
+
+  if (phase === "spinning" && frame) return visibleRows(frame.position, frame.indexAt);
+  if (phase === "won") return resultRows(size, centerIndex);
+  if (size === 1) return visibleRows(0, () => 0).filter(row => row.step === 0);
+  return visibleRows(0, step => participantAt(size, centerIndex, step));
 }

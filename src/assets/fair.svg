@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 690" fill="none">
+  <defs>
+    <path id="pine" d="M0 0l-23 51h8l-19 38h11l-23 43h92L23 89h11L15 51h8Z" fill="currentColor"/>
+    <path id="star" d="M0-27Q2-9 4-6L17-17 7-4Q8-2 23 0 8 2 7 4L17 17 4 7Q2 8 0 27-2 8-4 7L-17 17-7 4Q-8 2-23 0-8-2-7-4L-17-17-4-6Q-2-9 0-27" fill="currentColor"/>
+    <path id="spark" d="M0-14 4-4 13 0 4 4 0 14-4 4-13 0-4-4Z" fill="#fff9e9"/>
+    <g id="tower">
+      <path d="M0 130V14L12 0l12 14v116Z" fill="#00835f"/>
+      <path d="M12 0 24 14v116H12Z" fill="#006149"/>
+      <path d="M-1 15 12 0l13 15" stroke="#f8fffa" stroke-width="2"/>
+    </g>
+    <g id="window">
+      <path d="M0 18V5a5 5 0 0 1 10 0v13Z" fill="#9dc6e4"/>
+    </g>
+  </defs>
+
+  <!-- The northern sky -->
+  <g color="white">
+    <use href="#star" transform="translate(107 110) scale(1.05)"/>
+    <use href="#star" transform="translate(353 274) scale(.66)"/>
+    <use href="#star" transform="translate(1230 147) scale(.85)"/>
+    <use href="#star" transform="translate(1568 207) scale(.56)"/>
+    <use href="#spark" transform="translate(277 67)"/>
+    <use href="#spark" transform="translate(37 223) scale(.7)"/>
+    <use href="#spark" transform="translate(1310 80) scale(.8)"/>
+    <use href="#spark" transform="translate(1542 100) scale(1.3)"/>
+    <use href="#spark" transform="translate(1146 291) scale(.7)"/>
+  </g>
+
+  <!-- Emerald spires and a ribbon of starlight -->
+  <path fill="#fff8e9" d="M1323 241c-109-40 29-78 133-91 166-20 82-53-22-58 163-1 221 52 33 67-122 10-242 53-144 82Z"/>
+  <g transform="translate(1429 70)">
+    <use href="#tower" transform="translate(-134 142) scale(.89 1.1)"/>
+    <use href="#tower" transform="translate(-107 110) scale(1.16 1.3)"/>
+    <use href="#tower" transform="translate(-77 79) scale(1.1 1.5)"/>
+    <use href="#tower" transform="translate(-48 50) scale(1.08 1.7)"/>
+    <use href="#tower" transform="translate(-17 8) scale(1.44 2.2)"/>
+    <use href="#tower" transform="translate(21 55) scale(1.08 1.65)"/>
+    <use href="#tower" transform="translate(50 86) scale(1.1 1.45)"/>
+    <use href="#tower" transform="translate(79 119) scale(1.16 1.27)"/>
+    <use href="#tower" transform="translate(111 147) scale(.89 1)"/>
+    <path d="M-103 213v-41l28-23 22 17v-44L0 76l50 46v42l21-19 30 26v43" fill="#005a48" stroke="#bce2cc" stroke-width="4"/>
+    <path d="M-50 212v-87L0 80v136Zm98-88v48l23-21v65H0v-16Z" fill="#007159"/>
+    <path d="M-27 228v-64L0 138l26 26v64" fill="#05334a" stroke="#e6fbef" stroke-width="4"/>
+    <path d="M-13 216v-43L0 160l13 13v43" fill="#fcf0d6"/>
+    <use href="#star" transform="scale(1.65)" color="#fff"/>
+    <use href="#star" transform="scale(.95)" color="#fcf0d6"/>
+  </g>
+
+  <!-- Distant snowy hills -->
+  <g color="#5e96ba">
+    <use href="#pine" transform="translate(34 282) scale(1.3)"/>
+    <use href="#pine" transform="translate(369 341) scale(.96)"/>
+    <use href="#pine" transform="translate(406 377) scale(.8)"/>
+    <use href="#pine" transform="translate(1188 315) scale(.78)"/>
+    <use href="#pine" transform="translate(1144 351) scale(.66)"/>
+    <use href="#pine" transform="translate(1578 202) scale(.9)"/>
+  </g>
+  <path fill="#fff" d="M0 388Q160 349 345 403T781 467C1084 494 1151 218 1432 275Q1526 304 1600 262V690H0Z"/>
+  <path fill="#639fcb" d="M1041 490Q1244 239 1430 283c65 15 115 26 170-9v305Z"/>
+  <path fill="#fff" d="M1128 390Q1338 266 1600 351V690H940Z"/>
+  <path fill="#a2c9e6" d="M0 399Q175 367 381 426T708 471C1060 488 1281 270 1600 366V690H0Z"/>
+  <path fill="#fff4e0" d="M1433 275c-72 27 174 38 35 93-97 38-236 62-120 116 165 78 21 188-102 206H997c331-76 378-105 275-184-111-85 12-106 165-150 118-38-117-61-4-81Z"/>
+
+  <!-- A small winter town -->
+  <g transform="translate(1265 331)">
+    <path d="M-46 60V-26H5V0h35v60Z" fill="#fff"/>
+    <path fill="#bd0023" d="M-47-24c-25-23 23-25 26-67 4 39 48 45 27 67Z"/>
+    <path fill="#05334a" d="M10 0C-2-13 23-22 24-37c3 17 29 24 14 37Z"/>
+    <path d="M6 4h35v58H6Z" fill="#f3f6fb"/>
+    <use href="#window" x="-26" y="-10"/>
+    <use href="#window" x="18" y="12"/>
+    <path d="M-30 62V35a9 9 0 0 1 18 0v27" fill="#639fcb"/>
+  </g>
+  <g color="#083554">
+    <use href="#pine" transform="translate(1337 227) scale(1.16)"/>
+    <use href="#pine" transform="translate(1191 313) scale(.83)"/>
+    <use href="#pine" transform="translate(1557 315) scale(1.2)"/>
+    <use href="#pine" transform="translate(1611 248) scale(1.48)"/>
+  </g>
+  <use href="#star" transform="translate(1337 218) scale(.8)" color="#bb0522"/>
+  <g fill="#fff9e9">
+    <circle cx="1337" cy="271" r="6"/><circle cx="1347" cy="311" r="6"/><circle cx="1325" cy="328" r="6"/>
+  </g>
+  <path fill="#fff" d="M900 540Q1189 269 1406 406Q1170 494 1090 605L901 640Z"/>
+  <path fill="#87b7dc" d="M900 558Q1194 297 1383 414Q1156 495 1090 605L901 640Z"/>
+  <path fill="#fff" d="M1600 406Q1467 400 1369 494c143 31 130 127-58 196h289Z"/>
+  <path fill="#89badd" d="M1600 423Q1479 418 1388 488c135 46 95 158-26 202h238Z"/>
+
+  <!-- Layered snow and spruces around the horse -->
+  <g color="#063454">
+    <use href="#pine" transform="translate(61 303) scale(1.42)"/>
+    <use href="#pine" transform="translate(-16 244) scale(1.86)"/>
+    <use href="#pine" transform="translate(362 419) scale(1.1)"/>
+  </g>
+  <path d="M0 443Q210 443 460 596T932 690H0Z" fill="#fff"/>
+  <path d="M0 457Q173 447 450 616T800 690H0Z" fill="#5898cc"/>
+  <path d="M0 531Q155 486 296 558T660 690H0Z" fill="#fff"/>
+
+  <!-- Painted wooden horse -->
+  <g transform="translate(-9 115)">
+    <path fill="#06314f" d="M109 242C30 184 18 260 30 299s4 72-33 86c60 15 91-25 76-84-5-25-1-49 36-39Z"/>
+    <path fill="#448ec7" d="M58 254c-4 36 31 92-25 115 39-41-10-89 25-115Z"/>
+    <path fill="#073253" d="m166 266 30 37-54 66 64 107-19 7-100-106Z"/>
+    <path fill="#073253" d="M250 237q54-39 97-28 15 5 11 22l-30 83-24-6 7-58-53 40Z"/>
+    <path fill="#408bca" d="m307 291 27 5-7 21-26-6Z"/>
+    <path fill="#fff" d="M126 224c90 0 75-62 115-140 15-30 57-47 79-19l21-7-10 21 17 67q-5 18-21 12l-43-36c-30 29-24 64-9 99 10 23 3 48-16 62l-27 12c-29 12-66 1-87 19l-59 69 45 97-21 8-78-109 52-78c-13-42 9-74 42-77Z"/>
+    <path fill="#d2e6f4" d="M284 122c-12-10-15-17-14-26q-14 20 2 43Z"/>
+    <path fill="#b90323" d="M218 144c39 10 50 31 57 77q11 27-5 49l46 106 75 84-17 16-97-75-73-114c-30-10-42 22-79-2-16-11-18-36-13-53 34-28 72 12 106-88Z"/>
+    <path fill="#fff" d="M202 158q21-29 30-58c5 21 25 43 40 77 19 43-10 54-45 33l-47-14q15-18 22-38Z"/>
+    <path fill="#0b314c" d="M320 65c-37-22-71 4-84 39-21 57-44 97-100 79-29-9-33-46-17-46 13 0 7 17 29 11 31-10 31-94 94-118 32-12 64-2 78 35Z"/>
+    <path fill="#3c8cc6" d="m320 65 21-7-10 21q-12-11-11-14Zm11 14 17 67q-7 21-23 10l-13-11Z"/>
+    <circle cx="318" cy="98" r="7" fill="#073253"/>
+    <path d="M303 138q13-9 36-12M280 122q14 43-17 67-37 18-68-15" stroke="#b40326" stroke-width="5"/>
+    <path d="M336 126q-33 10-56-4" stroke="#b40326" stroke-width="4"/>
+    <path fill="#05334a" d="m97 468 26-10 12 24-25 9Zm254-12 23-18 19 22-20 19Z"/>
+    <path d="M77 469Q228 541 404 454" stroke="#073653" stroke-width="14" stroke-linecap="round"/>
+    <path d="M58 450Q228 532 418 435" stroke="#fcf0d6" stroke-width="12" stroke-linecap="round"/>
+  </g>
+
+  <!-- Foreground snowdrifts -->
+  <path fill="#b3d3ec" d="M0 566Q151 710 466 566T987 578Q1265 485 1450 690H0Z"/>
+  <path fill="#fff" d="M0 593C299 705 391 506 622 567S1021 650 1195 585Q1413 511 1600 571V690H0Z"/>
+  <path fill="#dfedf7" d="M0 650Q132 568 332 652Q151 628 96 690H0Zm1600-124c-226 6-237 119-475 164h475Z"/>
+  <g color="#083554">
+    <use href="#pine" transform="translate(1511 513) scale(1.39)"/>
+    <use href="#pine" transform="translate(1579 405) scale(2.28)"/>
+    <use href="#pine" transform="translate(34 515) scale(1.52)"/>
+    <use href="#pine" transform="translate(115 614) scale(.66)"/>
+  </g>
+</svg>

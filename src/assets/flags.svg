@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 168">
+  <defs><path id="flag" d="M-20 0H20V46L0 31-20 46Z"/></defs>
+  <use href="#flag" fill="#b40123" transform="translate(8 65) rotate(23)"/>
+  <use href="#flag" fill="#408ecb" transform="translate(83 92) rotate(14)"/>
+  <use href="#flag" fill="#05334a" transform="translate(161 104) rotate(2)"/>
+  <use href="#flag" fill="#b40123" transform="translate(240 102) rotate(-6)"/>
+  <use href="#flag" fill="#408ecb" transform="translate(316 86) rotate(-16)"/>
+  <use href="#flag" fill="#05334a" transform="translate(391 57) rotate(-26)"/>
+  <use href="#flag" fill="#b40123" transform="translate(458 14) rotate(-36)"/>
+  <path d="M-20 52Q-4 60 8 65Q45 82 83 92Q122 102 161 104Q201 106 240 102Q279 98 316 86Q355 75 391 57Q427 39 458 14L505-22" fill="none" stroke="#05334a" stroke-width="5"/>
+</svg>

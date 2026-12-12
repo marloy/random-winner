@@ -1,47 +1,181 @@
-body {
-    margin: 0;
-    font-family: "Arial", sans-serif;
-    background: #2f235a;
-    color: white;
+@import "@fontsource-variable/manrope";
+
+:root {
+  --ink: #05334a;
+  --sky: #c6dae8;
+  --berry: #b40123;
+  --pine: #007159;
+  --ice: #e6f2fa;
+  --muted: #4a687d;
+  --line: #bbd2e1;
+  --shadow: 0 15px 44px rgb(5 51 74 / 8%);
+  --star: polygon(50% 0,58% 34%,86% 16%,68% 42%,100% 50%,68% 58%,86% 84%,58% 66%,50% 100%,42% 66%,14% 84%,32% 58%,0 50%,32% 42%,14% 16%,42% 34%);
+  --toolbar-height: clamp(72px, 10svh, 110px);
+  font-family: "Manrope Variable", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--sky);
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+body, h1, p { margin: 0; }
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  overflow: clip;
+}
+
+.winter {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: url("./assets/forest.svg") center bottom / 100% auto no-repeat;
+}
+
+/* Leave the horse and town fully visible beside or below the form. */
+@media (min-width: 961px) and (max-aspect-ratio: 2/1),
+       (min-height: 740px) and (max-aspect-ratio: 3/4) {
+  .winter:not(.forest) { background-image: url("./assets/fair.svg"); }
+}
+
+.winter::before, .winter::after {
+  content: "";
+  position: absolute;
+}
+
+.winter::before {
+  inset: 0 auto auto 0;
+  width: min(34vw, 56vh);
+  aspect-ratio: 510 / 168;
+  background: url("./assets/flags.svg") center / contain no-repeat;
+}
+
+.winter::after {
+  inset: -300px -40px 0;
+  background: url("./assets/snow.svg") repeat;
+  animation: snowfall 24s linear infinite;
+}
+
+@keyframes snowfall {
+  50% { transform: translate(-18px, 150px); }
+  to { transform: translate(0, 300px); }
+}
+
+button, textarea { font: inherit; color: inherit; }
+
+button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .18s, transform .18s, color .18s;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled { cursor: default; opacity: .6; }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+svg { flex-shrink: 0; }
+
+.toolbar {
+  position: relative;
+  z-index: 2;
+  height: var(--toolbar-height);
+  padding-inline: clamp(18px, 3.6vw, 80px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.tool {
+  position: relative;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: 15px;
+  background: rgb(255 255 255 / 82%);
+}
+
+.tool[aria-pressed=true] { color: white; background: var(--pine); }
+
+.tool [role="alert"] {
+  position: absolute;
+  right: 0;
+  top: 110%;
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.count {
+  padding: 2px 9px;
+  min-width: 28px;
+  font-size: 15px;
+  font-weight: 750;
+  background: var(--ice);
+  border-radius: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
 h1 {
-    font-size: 42px;
-    color: #ffffff;
-    margin-bottom: 40px;
+  font-size: clamp(38px, min(5vw, 7.6svh), 86px);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  text-align: center;
+  line-height: 1.15;
 }
 
-textarea {
-    box-sizing: border-box;
-    width: 100%;
-    height: 220px;
-    padding: 20px;
-    font-size: 18px;
-    border-radius: 12px;
-    border: none;
-    margin-bottom: 30px;
-    resize: none;
+.primary {
+  min-height: clamp(54px, 7svh, 76px);
+  padding: 0 32px;
+  gap: 12px;
+  background: var(--berry);
+  color: white;
+  font-size: clamp(18px, 2.25svh, 24px);
+  border-radius: 14px;
 }
 
-button {
-    font-size: 20px;
-    font-weight: 600;
-    background: #d6b36a;
-    color: #2f235a;
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
-    padding: 16px 40px;
-    transition:
-            opacity 0.4s ease,
-            transform 0.4s ease;
+@media (hover: hover) {
+  .primary:hover { background: #99051e; transform: translateY(-2px); }
+  .tool:enabled:hover { background: var(--ink); color: white; }
 }
 
-button:hover {
-    transform: scale(1.05);
+.primary:active { background: #89031a; transform: translateY(0); }
+
+@media (max-width: 960px) {
+  .toolbar { gap: 9px; }
+  .toolLabel { display: none; }
+  .tool { min-width: 42px; min-height: 42px; padding-inline: 10px; gap: 7px; }
+  .tool .count { background: transparent; padding: 0; min-width: 0; }
+  h1 { font-size: clamp(29px, 7vw, 46px); }
 }
 
-button:disabled {
-    background: rgba(214, 179, 106, 0.44);
-    transform: none;
+@media (max-width: 700px) {
+  :root { --toolbar-height: 70px; }
+  .toolbar { padding-inline: 4vw; }
+  .tool { min-height: 38px; min-width: 38px; border-radius: 11px; }
+  .primary { padding-inline: 16px; }
+  .winter::before { width: 52vw; }
+  .winter.forest::before { width: min(52vw, 100vw - 202px); }
+}
+
+@media (max-height: 520px) {
+  :root { --toolbar-height: 54px; }
+  .tool { min-height: 36px; font-size: 14px; }
+  h1 { font-size: 28px; }
+  .primary { min-height: 44px; font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
