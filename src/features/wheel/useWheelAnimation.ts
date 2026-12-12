@@ -1,17 +1,16 @@
 import { useCallback, useRef } from "react";
-import { shallowEqual, useDispatch, useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { gsap } from "gsap";
 import type { AppDispatch, RootState } from "../../app/store.ts";
-import { setWinner, startSpin } from "../../slices/wheelSlice.ts";
-import { EXTRA_SPINS, ITEM_HEIGHT, VISIBLE_ITEMS } from "./constants.ts";
+import { setWinnerIndex, startSpin } from "../../slices/wheelSlice.ts";
+import { EXTRA_SPINS, VISIBLE_ITEMS } from "./constants.ts";
 import confetti from "canvas-confetti";
 
+// The reel is one row tall, so translating it by 100% always moves one row.
+const rowYPercent = (row: number) => (Math.floor(VISIBLE_ITEMS / 2) - row) * 100;
+
 export const useWheelAnimation = () => {
-  const { participants, winner, isSpinning } = useSelector((state: RootState) => ({
-    participants: state.wheel.participants,
-    winner: state.wheel.winner,
-    isSpinning: state.wheel.isSpinning,
-  }), shallowEqual);
+  const { participants, winnerIndex, isSpinning } = useSelector((state: RootState) => state.wheel);
 
   const dispatch = useDispatch<AppDispatch>();
   const reelRef = useRef<HTMLDivElement>(null);
@@ -21,30 +20,20 @@ export const useWheelAnimation = () => {
 
     dispatch(startSpin());
 
-    const winnerIndex = getSecureRandomIndex(participants.length);
-    const centerOffset = Math.floor(VISIBLE_ITEMS / 2);
-    const totalItems = participants.length * EXTRA_SPINS + winnerIndex;
-    const finalY = -(totalItems - centerOffset) * ITEM_HEIGHT;
+    const index = getSecureRandomIndex(participants.length);
+    const finalRow = participants.length * EXTRA_SPINS + index;
 
-    const tl = gsap.timeline({
-      onComplete: () => {
-        if (reelRef.current) {
-          gsap.set(reelRef.current, {
-            y: -(winnerIndex - centerOffset + participants.length) * ITEM_HEIGHT,
-          });
-        }
-
-        setTimeout(() => {
-          dispatch(setWinner(participants[winnerIndex]));
-          confettiShot();
-        })
-      },
-    });
-
-    tl.to(reelRef.current, {
-      y: finalY,
+    gsap.to(reelRef.current, {
+      yPercent: rowYPercent(finalRow),
       duration: 10,
-      ease: "power4.inOut"
+      ease: "power4.inOut",
+      onComplete: () => {
+        if (!reelRef.current) return;
+        // Return to the same participant in the second copy for the next spin.
+        gsap.set(reelRef.current, { yPercent: rowYPercent(participants.length + index) });
+        dispatch(setWinnerIndex(index));
+        confettiShot();
+      },
     });
   }, [dispatch, participants]);
 
@@ -54,7 +43,7 @@ export const useWheelAnimation = () => {
     spin,
     reelRef,
     list,
-    winner,
+    winnerRow: winnerIndex === null ? null : participants.length + winnerIndex,
     isSpinning
   };
 };

@@ -2,13 +2,13 @@ import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 interface WheelState {
   participants: string[];
-  winner: string | null;
+  winnerIndex: number | null;
   isSpinning: boolean;
 }
 
 const initialState: WheelState = {
   participants: [],
-  winner: null,
+  winnerIndex: null,
   isSpinning: false,
 };
 
@@ -19,16 +19,16 @@ export const wheelSlice = createSlice({
     setParticipants: (state, action: PayloadAction<string[]>) => {
       state.participants = action.payload;
     },
-    setWinner: (state, action: PayloadAction<string | null>) => {
-      state.winner = action.payload;
+    setWinnerIndex: (state, action: PayloadAction<number>) => {
+      state.winnerIndex = action.payload;
       state.isSpinning = false;
     },
     startSpin: (state) => {
-      state.winner = null;
+      state.winnerIndex = null;
       state.isSpinning = true;
     },
   },
 });
 
-export const { setParticipants, setWinner, startSpin } = wheelSlice.actions;
+export const { setParticipants, setWinnerIndex, startSpin } = wheelSlice.actions;
 export default wheelSlice.reducer;
